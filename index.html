@@ -1,9 +1,11 @@
 <!DOCTYPE html>
+
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://img.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"/><link href="assets/tailwind.css" rel="stylesheet"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Filigran Duo</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -15,11 +17,11 @@
         }
         /* Responsive hero background images */
         #hero-section {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("/img/main2.jpeg");
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), var(--hero-mobile, none);
         }
         @media (min-width: 768px) {
             #hero-section {
-                background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("/img/main.jpeg");
+                background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), var(--hero-desktop, none);
             }
         }      /* Elevate timeline dots slightly on small screens so they're not too close to text */
       @media (max-width: 767px) {
@@ -310,576 +312,391 @@
     padding-inline: 1rem;
   }
 }
-    </style>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#b89f5d",
-                        "background-light": "#f6f6f8",
-                        "background-dark": "#0c0a09",
-                    },
-                    fontFamily: {
-                        "display": ["Noto Serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.5rem",
-                        "lg": "0.75rem",
-                        "xl": "1rem",
-                        "full": "9999px"
-                    },
-                },
-            },
+    
+[data-text] { white-space: pre-line; }
+[hidden] { display: none !important; }
+label:has(input:focus-visible) { outline: 2px solid #b89f5d; outline-offset: 3px; }
+.event-description { white-space: pre-line; }
+</style>
+
+<link data-tag="font" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet"/><link href="components/navigation.css" rel="stylesheet"/><style>
+      @keyframes navigation-pulse {
+        0%,100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      @keyframes navigation-wave-expand {
+        0%,100% { transform: scaleX(0.8); opacity: 0.6; }
+        50% { transform: scaleX(1); opacity: 1; }
+      }
+
+      /* Reduced motion: keep your original accessibility intent */
+      @media (prefers-reduced-motion: reduce) {
+        .navigation-container,
+        .navigation-menu-link,
+        .navigation-link-text,
+        .navigation-link-underline,
+        .navigation-toggle-icon,
+        .navigation-mobile-overlay,
+        .navigation-mobile-content,
+        .navigation-mobile-item,
+        .navigation-mobile-link::before {
+          transition: none;
         }
-    </script>
-</head>
-<body class="bg-background-dark font-display text-neutral-200">
-<div id="navigation-placeholder"></div>
+        .navigation-logo-icon,
+        .navigation-logo-wave {
+          animation: none;
+        }
+      }
+    </style><link href="components/footer.css" rel="stylesheet"/><script defer="" src="components/navigation.js"></script><script defer="" src="assets/site.js"></script></head>
+<body class="bg-background-dark font-display text-neutral-200"><noscript>Please enable JavaScript to display the site content.</noscript>
+<nav class="navigation-container" id="navigation-main">
+<div class="navigation-wrapper">
+<!-- Logo -->
+<a aria-label="Filigran Duo Home" class="navigation-logo-link" data-home-aria="true" href="./">
+<div class="navigation-logo-container">
+<div class="navigation-logo-icon">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M9 18V5l12-2v13"></path>
+<circle cx="6" cy="18" r="3"></circle>
+<circle cx="18" cy="16" r="3"></circle>
+</g>
+</svg>
+</div>
+<span class="navigation-logo-text" data-text="general.name"></span>
+<div class="navigation-logo-wave"></div>
+</div>
+</a>
+<!-- Desktop menu -->
+<ul class="navigation-menu" role="list">
+<li class="navigation-menu-item">
+<a href="./">
+<div class="navigation-menu-link">
+<span class="navigation-link-text" data-text="general.nav_home"></span>
+<span class="navigation-link-underline"></span>
+</div>
+</a>
+</li>
+<li class="navigation-menu-item">
+<a href="#about">
+<div class="navigation-menu-link">
+<span class="navigation-link-text" data-text="general.nav_about"></span>
+<span class="navigation-link-underline"></span>
+</div>
+</a>
+</li>
+<li class="navigation-menu-item">
+<a href="#performances">
+<div class="navigation-menu-link">
+<span class="navigation-link-text" data-text="general.nav_performances"></span>
+<span class="navigation-link-underline"></span>
+</div>
+</a>
+</li>
+<li class="navigation-menu-item">
+<a href="#gallery">
+<div class="navigation-menu-link">
+<span class="navigation-link-text" data-text="general.nav_gallery"></span>
+<span class="navigation-link-underline"></span>
+</div>
+</a>
+</li>
+</ul>
+<!-- Burger button -->
+<button aria-controls="navigation-mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="navigation-toggle" id="navigation-toggle-btn" style="display:none;">
+<span class="navigation-toggle-open">
+<!-- Three bars -->
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 5h16M4 12h16M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<span class="navigation-toggle-close">
+<!-- Close icon -->
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+</button>
+<!-- Show/hide burger on breakpoints -->
+<style>
+          @media (max-width: 991px) {
+            #navigation-toggle-btn { display: flex !important; }
+          }
+          @media (min-width: 992px) {
+            #navigation-toggle-btn { display: none !important; }
+          }
+        </style>
+</div>
+<!-- Mobile overlay -->
+<div aria-hidden="true" class="navigation-mobile-overlay" id="navigation-mobile-menu">
+<div class="navigation-mobile-backdrop"></div>
+<div class="navigation-mobile-content">
+<ul class="navigation-mobile-list" role="list">
+<li class="navigation-navigation-mobile-item1 navigation-mobile-item">
+<a href="#performances">
+<div class="navigation-mobile-link">
+<span class="navigation-mobile-number">01</span>
+<span class="navigation-mobile-text" data-text="general.nav_performances"></span>
+</div>
+</a>
+</li>
+<li class="navigation-navigation-mobile-item2 navigation-mobile-item">
+<a href="#about">
+<div class="navigation-mobile-link">
+<span class="navigation-mobile-number">02</span>
+<span class="navigation-mobile-text" data-text="general.nav_about"></span>
+</div>
+</a>
+</li>
+<li class="navigation-navigation-mobile-item3 navigation-mobile-item">
+<a href="#gallery">
+<div class="navigation-mobile-link">
+<span class="navigation-mobile-number">03</span>
+<span class="navigation-mobile-text" data-text="general.nav_gallery"></span>
+</div>
+</a>
+</li>
+</ul>
+<div class="navigation-mobile-decoration"></div>
+</div>
+</div>
+</nav>
 <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
-
-<main class="flex-grow flex flex-col">
-<div id="hero-section" class="w-full flex items-center justify-center p-4 bg-cover bg-center bg-no-repeat min-h-[700px]" data-alt="A dramatic, high-quality black and white photo of the Filigran Duo performing on stage, one playing violin and the other playing piano.">
+<main class="flex-grow flex flex-col"><p class="text-center p-4 text-red-500" hidden="" id="site-error">Some site content could not be loaded.</p>
+<div class="w-full flex items-center justify-center p-4 bg-cover bg-center bg-no-repeat min-h-[700px]" data-hero="true" data-hero-alt="general.hero_alt" id="hero-section">
 <div class="text-center">
-<h1 class="text-white text-5xl md:text-7xl font-black tracking-tighter mb-8">Filigran Duo</h1>
+<h1 class="text-white text-5xl md:text-7xl font-black tracking-tighter mb-8" data-text="general.name"></h1>
 </div>
 </div>
-
 <!-- About Section -->
-<div id="about" class="px-6 md:px-10 lg:px-20">
+<div class="px-6 md:px-10 lg:px-20" id="about">
 <div class="mx-auto max-w-4xl">
 <div class="py-16 md:py-24">
-<p class="text-center font-display text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
-  Theodore Kim and Seulbi Cho are
-  two students from the
-  Conservatorium of Maastricht
-  who formed a violin and piano
-  duo in May 2024. The duo takes its
-  name from the German word
-  'Filigran', which means very
-  delicate. A term that reflects their
-  musical pursuit.
-</p>
+<p class="text-center font-display text-lg md:text-xl leading-relaxed max-w-3xl mx-auto" data-text="about.intro"></p>
 </div>
 <div class="border-t border-primary/20 pt-16 md:pt-24">
-<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-center">The Musicians</h2>
-<div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 items-start">
-<div class="flex flex-col items-center text-center">
-<img class="h-64 w-64 rounded-full object-cover shadow-lg mb-6" data-alt="Professional headshot of Elara Vance, the violinist." src="/img/theodore_kim.png"/>
-<h3 class="font-display text-2xl font-bold text-primary">Theodore Kim</h3>
-<p class="font-sans text-sm font-medium uppercase tracking-widest text-text-light/70 dark:text-text-dark/70 mt-1">Violinist</p>
-<p class="mt-4 text-base leading-relaxed">
-  Theodore Kim is a dedicated 4th-year
-  Bachelor of Music student at the
-  Conservatorium Maastricht, where he
-  studies under the guidance of Professor
-  Piotr Jasiurkowski.
-</p>
-<p class="mt-4 text-base leading-relaxed">
-  With an innate musical sensitivity but
-  virtuosic personality, Belgian violinist
-  Theodore is a passionate violinist who
-  has won many awards in international
-  competitions as a soloist. Not only a great
-  soloist, he also excels in playing with
-  others such as chamber music or
-  orchestra.
-</p>
-</div>
-<div class="flex flex-col items-center text-center">
-<img class="h-64 w-64 rounded-full object-cover shadow-lg mb-6" data-alt="Professional headshot of Liam Sterling, the pianist." src="/img/seulbi_cho.jpg"/>
-<h3 class="font-display text-2xl font-bold text-primary">Seulbi Cho</h3>
-<p class="font-sans text-sm font-medium uppercase tracking-widest text-text-light/70 dark:text-text-dark/70 mt-1">Pianist</p>
-<p class="mt-4 text-base leading-relaxed">
-  Seulbi Cho is a pianist from the Republic
-  of Korea. She completed her bachelor's
-  degree in 2024 in Conservatorium
-  Maastricht and is currently studying in
-  piano accompaniment under the
-  guidance of Thomas Hoppe at the
-  Folkwang Universität der Künste in Essen,
-  Germany.
-</p>
-<p class="mt-4 text-base leading-relaxed">
-  Seulbi has a strong passion for chamber
-  music and has gained diverse experience
-  and repertoire through working
-  with different instrumentalists as a
-  collaborative pianist at the
-  Conservatorium. Her collaborations span
-  a wide range of instruments, including
-  strings, winds, and vocal music.
-</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-center" data-text="about.musicians_title"></h2>
+<div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 items-start" id="musicians-list"></div><template id="musician-template"><div class="flex flex-col items-center text-center">
+<img alt="" class="h-64 w-64 rounded-full object-cover shadow-lg mb-6"/>
+<h3 class="font-display text-2xl font-bold text-primary"></h3>
+<p class="font-sans text-sm font-medium uppercase tracking-widest text-text-light/70 dark:text-text-dark/70 mt-1"></p>
+<p class="mt-4 text-base leading-relaxed" data-biography="true"></p>
 
+</div></template>
+</div>
+</div>
+</div>
+</main></div>
 <!-- Performances Section -->
-<div id="performances" class="px-6 md:px-10 lg:px-20">
+<div class="px-6 md:px-10 lg:px-20" id="performances">
 <div class="mx-auto max-w-4xl">
 <div class="border-t border-primary/20 pt-16 md:pt-24">
 <div class="text-center">
-<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight">Performances</h2>
-<p class="mt-4 text-base md:text-lg leading-relaxed max-w-2xl mx-auto text-neutral-300">Upcoming concerts and recent appearances, kept simple and easy to browse.</p>
+<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight" data-text="performances.title"></h2>
+<p class="mt-4 text-base md:text-lg leading-relaxed max-w-2xl mx-auto text-neutral-300" data-text="performances.intro"></p>
 </div>
 <div class="performances-shell mt-12">
 <div class="performances-inner">
 <div class="flex justify-center mb-8">
 <div class="events-toggle w-full max-w-md">
 <label class="flex-1 flex items-center justify-center cursor-pointer transition-colors text-sm font-medium text-[#b9b2a6]">
-            <span>Upcoming</span>
-            <input checked class="hidden" type="radio" name="event_toggle" value="upcoming">
-          </label>
-          <label class="flex-1 flex items-center justify-center cursor-pointer transition-colors text-sm font-medium text-[#b9b2a6]">
-            <span>Past</span>
-            <input class="hidden" type="radio" name="event_toggle" value="past">
-          </label>
-        </div>
-      </div>
-<div id="events-list" class="event-list-1"></div>
+<span data-text="performances.upcoming_label"></span>
+<input checked="" class="sr-only" name="event_toggle" type="radio" value="upcoming"/>
+</label>
+<label class="flex-1 flex items-center justify-center cursor-pointer transition-colors text-sm font-medium text-[#b9b2a6]">
+<span data-text="performances.past_label"></span>
+<input class="sr-only" name="event_toggle" type="radio" value="past"/>
+</label>
+</div>
+</div>
+<div class="event-list-1" id="events-list"></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-
-<div id="about" class="px-6 md:px-10 lg:px-20">
+<div class="px-6 md:px-10 lg:px-20" id="journey">
 <div class="mx-auto max-w-4xl">
 <div class="border-t border-primary/20 pt-16 md:pt-24">
-<div class="py-16 md:py-24">
+<div class="py-16 md:py-24" id="journey-timeline">
 <div class="text-center">
-<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight">Our Journey Together</h2>
+<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight" data-text="journey.title"></h2>
 </div>
 <div class="mt-12 relative">
 <div aria-hidden="true" class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 hidden md:block"></div>
-<div class="space-y-16">
-<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
+<div class="space-y-16" id="journey-list"></div><template id="journey-template-0"><div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
 <div class="flex justify-center md:justify-end md:pr-8">
 <div class="h-6 w-6 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 timeline-dot">
 <div class="h-3 w-3 rounded-full bg-background-light dark:bg-background-dark"></div>
 </div>
 </div>
 <div class="mt-4 md:mt-0 text-center md:text-left">
-<h4 class="font-bold text-lg">2022: Lorem ipsum</h4>
-<p class="mt-1 text-base leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+<h4 class="font-bold text-lg"></h4>
+<p class="mt-1 text-base leading-relaxed"></p>
 </div>
-</div>
-<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
+</div></template><template id="journey-template-1"><div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
 <div class="flex justify-center md:justify-end md:pr-8 order-none md:order-2 md:pl-8 md:justify-start">
 <div class="h-6 w-6 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 timeline-dot">
 <div class="h-3 w-3 rounded-full bg-background-light dark:bg-background-dark"></div>
 </div>
 </div>
 <div class="mt-4 md:mt-0 text-center md:text-right order-none md:order-1">
-<h4 class="font-bold text-lg">2023: dolor sit amet</h4>
-<p class="mt-1 text-base leading-relaxed">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<h4 class="font-bold text-lg"></h4>
+<p class="mt-1 text-base leading-relaxed"></p>
 </div>
-</div>
-<div class="md:grid md:grid-cols-2 md:gap-8 items-center relative">
-<div class="flex justify-center md:justify-end md:pr-8">
-<div class="h-6 w-6 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 timeline-dot">
-<div class="h-3 w-3 rounded-full bg-background-light dark:bg-background-dark"></div>
-</div>
-</div>
-<div class="mt-4 md:mt-0 text-center md:text-left">
-<h4 class="font-bold text-lg">2025: consectetur adipiscing</h4>
-<p class="mt-1 text-base leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-</div>
-</div>
-</div>
+</div></template>
 </div>
 </div>
 <div class="border-t border-primary/20 pt-16 md:pt-24 text-center">
-<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight">Our Musical Philosophy</h2>
+<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight" data-text="journey.philosophy_title"></h2>
 <blockquote class="mt-8 max-w-3xl mx-auto">
-<p class="font-display text-2xl md:text-3xl italic text-primary leading-snug">"Music, for us, is a conversation—between the two of us, with the composer, and ultimately, with our audience."</p>
+<p class="font-display text-2xl md:text-3xl italic text-primary leading-snug" data-text="journey.quote"></p>
 </blockquote>
-<p class="mt-6 text-base md:text-lg leading-relaxed max-w-3xl mx-auto">They enjoy performing diverse styles of music, with a particular love for classical traditions. Their performances aim to create an emotional connection with audiences through sincere and expressive interpretations. As emerging musicians, Theodore and Seulbi are committed to growing both individually and as a duo, sharing their passion for music with every performance.</p>
+<p class="mt-6 text-base md:text-lg leading-relaxed max-w-3xl mx-auto" data-text="journey.philosophy"></p>
 <div class="mt-12">
-<a href="#performances">
-<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-background-dark text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity mx-auto">
-<span class="truncate">See Our Concerts</span>
-</button>
-</a>
-</div>
-</div>
-</div>
-</div>
+<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-background-dark text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity mx-auto" href="#performances">
 
-<div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 sm:p-6">
-<button id="gallery-lightbox-close" class="absolute right-4 top-4 sm:right-6 sm:top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/35 text-2xl text-white transition hover:bg-black/55" type="button" aria-label="Close image viewer">&times;</button>
-<button id="gallery-lightbox-prev" class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/35 text-2xl text-white transition hover:bg-black/55 sm:left-6" type="button" aria-label="Previous image">&#8249;</button>
+<span class="truncate" data-text="journey.concerts_button"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div aria-label="Gallery image viewer" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 sm:p-6" id="gallery-lightbox" role="dialog">
+<button aria-label="Close image viewer" class="absolute right-4 top-4 sm:right-6 sm:top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/35 text-2xl text-white transition hover:bg-black/55" id="gallery-lightbox-close" type="button">×</button>
+<button aria-label="Previous image" class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/35 text-2xl text-white transition hover:bg-black/55 sm:left-6" id="gallery-lightbox-prev" type="button">‹</button>
 <div class="flex max-h-full w-full max-w-5xl flex-col items-center gap-4">
-<img id="gallery-lightbox-image" class="max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl" alt="Gallery image preview" src=""/>
+<img alt="Gallery image preview" class="max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl" id="gallery-lightbox-image"/>
 </div>
-<button id="gallery-lightbox-next" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/35 text-2xl text-white transition hover:bg-black/55 sm:right-6" type="button" aria-label="Next image">&#8250;</button>
+<button aria-label="Next image" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/35 text-2xl text-white transition hover:bg-black/55 sm:right-6" id="gallery-lightbox-next" type="button">›</button>
 </div>
-
 <!-- Gallery Section -->
-<div id="gallery" class="px-6 md:px-10 lg:px-20">
+<div class="px-6 md:px-10 lg:px-20" id="gallery">
 <div class="mx-auto max-w-4xl">
 <div class="py-16 md:py-24">
-<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-center">Media Gallery</h2>
-<p class="text-center text-gray-500 dark:text-[#9da6b8] text-base sm:text-lg font-normal leading-normal max-w-2xl mx-auto mt-4">A curated collection of our performances and moments.</p>
+<h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-center" data-text="gallery.title"></h2>
+<p class="text-center text-gray-500 dark:text-[#9da6b8] text-base sm:text-lg font-normal leading-normal max-w-2xl mx-auto mt-4" data-text="gallery.intro"></p>
 </div>
 <div class="flex flex-col gap-8">
 <div class="flex justify-center">
 <div class="flex h-10 w-full sm:w-auto items-center justify-center rounded-lg bg-gray-200 dark:bg-[#292e38] p-1">
 <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-4 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-gray-900 dark:has-[:checked]:text-white text-gray-500 dark:text-[#9da6b8] text-sm font-medium leading-normal transition-colors">
-<span class="truncate">All</span>
-<input checked="" class="invisible w-0" name="media-filter" type="radio" value="All"/>
-</label>
+<span class="truncate" data-text="gallery.all_label"></span>
+<input checked="" class="sr-only" name="media-filter" type="radio" value="All">
+</input></label>
 <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-4 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-gray-900 dark:has-[:checked]:text-white text-gray-500 dark:text-[#9da6b8] text-sm font-medium leading-normal transition-colors">
-<span class="truncate">Photos</span>
-<input class="invisible w-0" name="media-filter" type="radio" value="Photos"/>
-</label>
+<span class="truncate" data-text="gallery.photos_label"></span>
+<input class="sr-only" name="media-filter" type="radio" value="Photos">
+</input></label>
 <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-4 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-gray-900 dark:has-[:checked]:text-white text-gray-500 dark:text-[#9da6b8] text-sm font-medium leading-normal transition-colors">
-<span class="truncate">Videos</span>
-<input class="invisible w-0" name="media-filter" type="radio" value="Videos"/>
+<span class="truncate" data-text="gallery.videos_label"></span>
+<input class="sr-only" name="media-filter" type="radio" value="Videos"/>
 </label>
 </div>
 </div>
-<div id="gallery-grid" class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6"></div>
+<div class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6" id="gallery-grid"></div>
 </div>
 </div>
 </div>
 
-</main>
-
-<div id="footer-placeholder"></div>
-
+<div class="footer-container-1">
+<footer class="footer-container" id="footer-duomelody">
+<div aria-hidden="true" class="footer-wave-overlay"></div>
+<div aria-hidden="true" class="footer-wave-secondary"></div>
+<div class="footer-content-wrapper">
+<div class="footer-main-grid">
+<div class="footer-brand-section">
+<div class="footer-logo-wrapper">
+<div aria-hidden="true" class="footer-logo-icon">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M9 18V5l12-2v13"></path>
+<circle cx="6" cy="18" r="3"></circle>
+<circle cx="18" cy="16" r="3"></circle>
+</g>
+</svg>
+</div>
+<h2 class="footer-brand-name" data-text="general.name"></h2>
+</div>
+<div class="footer-social-wrapper">
+<span class="footer-social-label" data-text="footer.social_title"></span>
+<div class="footer-social-links">
+<a aria-label="Email Filigran Duo" data-email="true" rel="noreferrer noopener" target="_blank">
+<div class="footer-social-link">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+<rect height="16" rx="2" width="20" x="2" y="4"></rect>
+</g>
+</svg>
+</div>
+</a>
+<a data-link="footer.instagram" rel="noreferrer noopener" target="_blank">
+<div aria-label="Follow us on Instagram" class="footer-social-link">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect>
+<path d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"></path>
+</g>
+</svg>
+</div>
+</a>
+<a data-link="footer.youtube" rel="noreferrer noopener" target="_blank">
+<div aria-label="Watch us on YouTube" class="footer-social-link">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M2.5 17a24.1 24.1 0 0 1 0-10a2 2 0 0 1 1.4-1.4a49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10a2 2 0 0 1-1.4 1.4a49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+<path d="m10 15l5-3l-5-3z"></path>
+</g>
+</svg>
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="footer-links-section">
+<h3 class="footer-section-title" data-text="footer.explore_title"></h3>
+<nav aria-label="Footer navigation">
+<ul class="footer-links-list">
+<li class="footer-link-item"><a href="#performances"><div class="footer-link"><span aria-hidden="true" class="footer-link-icon"><svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 2v4m8-4v4"></path><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M3 10h18"></path></g></svg></span><span class="footer-link-text" data-text="footer.performances_link"></span></div></a></li>
+<li class="footer-link-item"><a href="#gallery"><div class="footer-link"><span aria-hidden="true" class="footer-link-icon"><svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></g></svg></span><span class="footer-link-text" data-text="footer.gallery_link"></span></div></a></li>
+<li class="footer-link-item"><a href="#about"><div class="footer-link"><span aria-hidden="true" class="footer-link-icon"><svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676a.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span><span class="footer-link-text" data-text="footer.about_link"></span></div></a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-contact-section">
+<h3 class="footer-section-title" data-text="footer.contact_title"></h3>
+<div class="footer-contact-list">
+<div class="footer-contact-item">
+<div aria-hidden="true" class="footer-contact-icon">
+<svg height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></g></svg>
+</div>
+<div class="footer-contact-content">
+<span class="footer-contact-label" data-text="footer.email_label"></span>
+<a data-email="true"><div class="footer-contact-link"><span data-text="footer.email"></span></div></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="footer-divider"><div class="footer-divider-line"></div><div class="footer-divider-accent"></div></div>
+<div class="footer-bottom">
+<div class="footer-bottom-content">
+<p class="footer-copyright" data-text="footer.copyright"></p>
+<div class="footer-legal-links">
+<a data-link="footer.privacy_url" hidden=""><div class="footer-legal-link"><span data-text="footer.privacy_label"></span></div></a>
+<span aria-hidden="true" class="footer-legal-separator" hidden="">•</span>
+<a data-link="footer.terms_url" hidden=""><div class="footer-legal-link"><span data-text="footer.terms_label"></span></div></a>
+</div>
+<!--<p class="footer-credit"><span>Crafted with 🧡 for amazing musicians</span></p>-->
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="footer-decorative-notes"><div class="footer-note footer-note-1"></div><div class="footer-note footer-note-2"></div><div class="footer-note footer-note-3"></div><div class="footer-note footer-note-4"></div></div>
+</footer>
+</div>
 </div>
 
-<script>
-(function(){
-  const esc = s => String(s||"").replace(/[&<>'"]/g,c=>(
-    {"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]
-  ));
 
-  const parseDate = s => {
-    const m = String(s).match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
-    return m ? new Date(`${m[2]} ${m[1]} ${m[3]}`) : null;
-  };
 
-  const formatDateBits = date => {
-    if(!(date instanceof Date) || Number.isNaN(date.getTime())){
-      return { day: "TBA", month: "Date" };
-    }
-    return {
-      day: String(date.getDate()).padStart(2, '0'),
-      month: date.toLocaleDateString('en-US', { month: 'short' })
-    };
-  };
-
-  const readFirst = (obj, keys, fallback='') => {
-    for (const key of keys) {
-      const value = obj?.[key];
-      if (typeof value === 'string' && value.trim()) return value.trim();
-    }
-    return fallback;
-  };
-
-  const getLocation = perf => {
-    const primary = readFirst(perf, ['location', 'venue', 'place', 'address']);
-    const city = readFirst(perf, ['city', 'town']);
-    const country = readFirst(perf, ['country']);
-    const parts = [primary, city, country].filter(Boolean);
-    return [...new Set(parts)].join(', ');
-  };
-
-  const getImage = perf => readFirst(perf, ['image', 'imageUrl', 'photo', 'cover', 'thumbnail', 'poster']);
-  const getDescription = perf => readFirst(perf, ['description', 'subtitle', 'program', 'excerpt']);
-
-  async function load(){
-    const res = await fetch('/data/performances.json',{cache:'no-cache'});
-    const data = await res.json();
-    const list = data.performances || [];
-
-    const today = new Date();
-    today.setHours(0,0,0,0);
-
-    const enriched = list.map(p => {
-      const d = parseDate(p.date);
-      return {
-        ...p,
-        d,
-        dateBits: formatDateBits(d),
-        locationLabel: getLocation(p),
-        imageSrc: getImage(p),
-        descriptionLabel: getDescription(p),
-      };
-    });
-
-    const upcoming = enriched.filter(p => !p.d || p.d >= today);
-    const past = enriched.filter(p => p.d && p.d < today).reverse();
-
-    const container = document.getElementById('events-list');
-
-    function render(items, isPast){
-      container.innerHTML = '';
-      if(!items.length){
-        container.innerHTML = `
-          <div class="event-empty-state">
-            No performances to display in this section yet.
-          </div>`;
-        return;
-      }
-
-      items.forEach(perf => {
-        const el = document.createElement('article');
-        el.className = `event-item-1${isPast ? ' event-past' : ''}`;
-
-        const hasLink = Boolean(perf.link && perf.link !== '#');
-        const imageMarkup = perf.imageSrc
-          ? `<img src="${esc(perf.imageSrc)}" alt="${esc(perf.title || 'Performance image')}">`
-          : `<div class="event-media-fallback">Live performance</div>`;
-
-        const locationMarkup = perf.locationLabel
-          ? `<div class="event-meta-line"><span class="material-symbols-outlined">location_on</span><span>${esc(perf.locationLabel)}</span></div>`
-          : '';
-
-        const descriptionMarkup = perf.descriptionLabel
-          ? `<p class="event-description">${esc(perf.descriptionLabel)}</p>`
-          : '';
-
-        const programMarkup = perf.program
-          ? `<div class="event-meta-line"><span class="material-symbols-outlined">music_note</span><span>${esc(perf.program)}</span></div>`
-          : '';
-
-        const ticketMarkup = isPast
-          ? `<span class="event-status">Past performance</span>`
-          : hasLink
-            ? `<a href="${esc(perf.link)}" target="_blank" rel="noopener noreferrer" class="btn-ticket-1">Get tickets</a>`
-            : `<button class="btn-ticket-1 btn-disabled" type="button">More info soon</button>`;
-
-        el.innerHTML = `
-          <div class="event-media-1">
-            ${imageMarkup}
-          </div>
-          <div class="event-content-1">
-            <div>
-              <div class="event-topline">
-                <span class="event-chip">${isPast ? 'Archive' : 'Upcoming recital'}</span>
-              </div>
-              <h3 class="event-title-1">${esc(perf.title || 'Untitled performance')}</h3>
-              <div class="event-meta-1 mt-4">
-                ${perf.date ? `<div class="event-meta-line"><span class="material-symbols-outlined">calendar_month</span><span>${esc(perf.date)}</span></div>` : ''}
-                ${locationMarkup}
-                ${programMarkup}
-              </div>
-              ${descriptionMarkup}
-            </div>
-            <div class="event-actions">
-              ${ticketMarkup}
-            </div>
-          </div>
-        `;
-        container.appendChild(el);
-      });
-    }
-
-    document.querySelectorAll('input[name="event_toggle"]')
-      .forEach(r => r.addEventListener('change', e => {
-        render(
-          e.target.value === 'past' ? past : upcoming,
-          e.target.value === 'past'
-        );
-      }));
-
-    render(upcoming,false);
-  }
-
-  load().catch(err => {
-    console.error('Failed to load performances:', err);
-    const container = document.getElementById('events-list');
-    if (container) {
-      container.innerHTML = `
-        <div class="event-empty-state">
-          Failed to load performances.
-        </div>`;
-    }
-  });
-})();
-</script>
-
-<script>
-(function(){
-    const grid = document.getElementById('gallery-grid');
-    const lightbox = document.getElementById('gallery-lightbox');
-    const lightboxImage = document.getElementById('gallery-lightbox-image');
-    const closeLightboxBtn = document.getElementById('gallery-lightbox-close');
-    const prevLightboxBtn = document.getElementById('gallery-lightbox-prev');
-    const nextLightboxBtn = document.getElementById('gallery-lightbox-next');
-    let activePhotos = [];
-    let activePhotoIndex = -1;
-
-    function extractYouTubeId(url) {
-      if (!url) return null;
-      const match = url.match(
-        /(?:youtube\.com\/.*[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/
-      );
-      return match ? match[1] : null;
-    }
-
-    function youtubeThumb(url) {
-      const id = extractYouTubeId(url);
-      return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
-    }
-
-    function syncLightboxButtons() {
-      const showNav = activePhotos.length > 1;
-      prevLightboxBtn.classList.toggle('hidden', !showNav);
-      nextLightboxBtn.classList.toggle('hidden', !showNav);
-    }
-
-    function openLightbox(index) {
-      if (!activePhotos.length || index < 0 || index >= activePhotos.length) return;
-      activePhotoIndex = index;
-      lightboxImage.src = activePhotos[activePhotoIndex].src;
-      lightbox.classList.remove('hidden');
-      lightbox.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      syncLightboxButtons();
-    }
-
-    function closeLightbox() {
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
-      lightboxImage.src = '';
-      activePhotoIndex = -1;
-      document.body.style.overflow = '';
-    }
-
-    function stepLightbox(direction) {
-      if (!activePhotos.length) return;
-      const nextIndex = (activePhotoIndex + direction + activePhotos.length) % activePhotos.length;
-      openLightbox(nextIndex);
-    }
-
-    function renderList(manifest, filter){
-      grid.innerHTML = '';
-
-      const photos = (manifest.photos || []).map(p => ({
-        type: 'photo',
-        src: p,
-        bg: p
-      }));
-
-      const videos = (manifest.videos || []).map(v => {
-        const thumb = youtubeThumb(v);
-        return thumb ? {
-          type: 'video',
-          src: v,
-          bg: thumb
-        } : null;
-      }).filter(Boolean);
-
-      const all = photos.concat(videos);
-      activePhotos = photos;
-      syncLightboxButtons();
-
-      const items = all.filter(m =>
-        filter === 'All' ||
-        (filter === 'Photos' && m.type === 'photo') ||
-        (filter === 'Videos' && m.type === 'video')
-      );
-
-      if(items.length === 0){
-        grid.innerHTML = '<p class="text-gray-500">No media to display.</p>';
-        return;
-      }
-
-      for(const m of items){
-        const div = document.createElement('div');
-        div.className = `
-          group relative bg-cover bg-center flex flex-col
-          gap-3 rounded-lg justify-end p-4
-          aspect-[3/4] overflow-hidden cursor-pointer
-        `;
-        div.style.backgroundImage = `url("${m.bg}")`;
-
-        const overlay = document.createElement('div');
-        overlay.className = 'absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors';
-        div.appendChild(overlay);
-
-        // Play icon for videos
-        if (m.type === 'video') {
-          const icon = document.createElement('div');
-          icon.className = `
-            absolute inset-0 flex items-center justify-center
-            text-white text-6xl opacity-80 group-hover:opacity-100
-            transition-opacity z-10
-          `;
-          icon.innerHTML = '▶';
-          div.appendChild(icon);
-        }
-
-        div.addEventListener('click', () => {
-          if (m.type === 'photo') {
-            const photoIndex = activePhotos.findIndex(photo => photo.src === m.src);
-            openLightbox(photoIndex);
-          } else {
-            window.open(m.src, '_blank');
-          }
-        });
-
-        grid.appendChild(div);
-      }
-    }
-
-    function loadAndRender(filter){
-      fetch('/data/gallery.json')
-        .then(r => r.json())
-        .then(manifest => renderList(manifest, filter))
-        .catch(err => {
-          console.error('Failed to load gallery manifest:', err);
-          grid.innerHTML = '<p class="text-red-500">Failed to load gallery.</p>';
-        });
-    }
-
-    document.querySelectorAll('input[name="media-filter"]').forEach(r => {
-      r.addEventListener('change', e => loadAndRender(e.target.value));
-    });
-
-    closeLightboxBtn.addEventListener('click', closeLightbox);
-    prevLightboxBtn.addEventListener('click', () => stepLightbox(-1));
-    nextLightboxBtn.addEventListener('click', () => stepLightbox(1));
-    lightbox.addEventListener('click', e => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', e => {
-      if (lightbox.classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
-    });
-
-    // initial render
-    loadAndRender('All');
-  })();
-</script>
-
-<script>
-  fetch("/components/navigation.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navigation-placeholder").innerHTML = data;
-        initNavigation();
-      })
-      .catch(err => console.error("Navigation load error:", err));
-
-  fetch("/components/footer.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("footer-placeholder").innerHTML = data;
-      })
-      .catch(err => console.error("Footer load error:", err));
-</script>
-
-<script src="/components/navigation.js"></script>
 
 </body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "Filigran Duo",
+  "hero_desktop": "/img/main.jpeg",
+  "hero_mobile": "/img/main2.jpeg",
+  "hero_alt": "A black and white photo of the Filigran Duo performing on stage, one playing violin and the other playing piano.",
+  "nav_home": "Home",
+  "nav_about": "About",
+  "nav_performances": "Performances",
+  "nav_gallery": "Gallery"
+}

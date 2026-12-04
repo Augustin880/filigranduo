@@ -1,0 +1,15 @@
+{
+  "title": "Performances",
+  "intro": "Upcoming concerts and recent appearances, kept simple and easy to browse.",
+  "upcoming_label": "Upcoming",
+  "past_label": "Past",
+  "performances": [],
+  "empty": "No performances to display in this section yet.",
+  "image_fallback": "Live performance",
+  "archive_label": "Archive",
+  "upcoming_chip": "Upcoming recital",
+  "past_status": "Past performance",
+  "tickets_button": "Get tickets",
+  "no_link_button": "More info soon",
+  "untitled": "Untitled performance"
+}

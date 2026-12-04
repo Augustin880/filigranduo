@@ -1,0 +1,10 @@
+{
+  "title": "Media Gallery",
+  "intro": "A curated collection of our performances and moments.",
+  "all_label": "All",
+  "photos_label": "Photos",
+  "videos_label": "Videos",
+  "photos": [],
+  "videos": [],
+  "empty": "No media to display."
+}

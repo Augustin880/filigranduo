@@ -12,12 +12,14 @@ function initNavigation() {
   function openMenu() {
     overlay.classList.add('navigation-active');
     toggle.setAttribute('aria-expanded', 'true');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeMenu() {
     overlay.classList.remove('navigation-active');
     toggle.setAttribute('aria-expanded', 'false');
+    overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -28,8 +30,9 @@ function initNavigation() {
   });
 
   backdrop?.addEventListener('click', closeMenu);
+  overlay.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Escape' && overlay.classList.contains('navigation-active')) closeMenu();
   });
 }
