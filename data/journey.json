@@ -1,4 +1,5 @@
 {
+  "show_timeline": true,
   "title": "Our Journey Together",
   "milestones": [
     {
@@ -14,9 +15,8 @@
       "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
     }
   ],
-  "show_timeline": true,
   "philosophy_title": "Our Musical Philosophy",
-  "quote": "\"Music, for us, is a conversation—between the two of us, with the composer, and ultimately, with our audience.\"",
+  "quote": "\"Music, for us, is ...\"",
   "philosophy": "They enjoy performing diverse styles of music, with a particular love for classical traditions. Their performances aim to create an emotional connection with audiences through sincere and expressive interpretations. As emerging musicians, Theodore and Seulbi are committed to growing both individually and as a duo, sharing their passion for music with every performance.",
   "concerts_button": "See Our Concerts"
 }
