@@ -1,0 +1,287 @@
+media:
+  input: img
+  output: /img
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+  - avif
+  rename: safe
+content:
+- name: general
+  label: General & navigation
+  type: file
+  path: data/general.json
+  fields:
+  - name: name
+    label: Site name
+    type: string
+    required: true
+  - name: hero_desktop
+    label: Hero photo (desktop)
+    type: image
+  - name: hero_mobile
+    label: Hero photo (mobile)
+    type: image
+  - name: hero_alt
+    label: Hero photo description
+    type: string
+  - name: nav_home
+    label: Home menu label
+    type: string
+  - name: nav_about
+    label: About menu label
+    type: string
+  - name: nav_performances
+    label: Performances menu label
+    type: string
+  - name: nav_gallery
+    label: Gallery menu label
+    type: string
+- name: about
+  label: About & musicians
+  type: file
+  path: data/about.json
+  fields:
+  - name: intro
+    label: Introduction
+    type: text
+  - name: musicians_title
+    label: Musicians heading
+    type: string
+  - name: musicians
+    label: Musicians
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: role
+      label: Instrument / role
+      type: string
+    - name: image
+      label: Portrait
+      type: image
+    - name: image_alt
+      label: Portrait description
+      type: string
+    - name: biography
+      label: Biography paragraphs
+      type: text
+      list: true
+- name: performances
+  label: Performances
+  type: file
+  path: data/performances.json
+  fields:
+  - name: title
+    label: Heading
+    type: string
+  - name: intro
+    label: Introduction
+    type: text
+  - name: performances
+    label: Concerts
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title} — {date}'
+    fields:
+    - name: title
+      label: Concert title
+      type: string
+      required: true
+    - name: date
+      label: Date
+      type: date
+      options:
+        format: yyyy-MM-dd
+      default: ''
+    - name: date_text
+      label: Date text (only if exact date is unknown)
+      type: string
+      description: Used when Date is empty, for example Autumn 2027 or TBA.
+    - name: time
+      label: Time (optional)
+      type: string
+    - name: location
+      label: Venue / address
+      type: string
+    - name: city
+      label: City
+      type: string
+    - name: country
+      label: Country
+      type: string
+    - name: program
+      label: Programme
+      type: text
+    - name: description
+      label: Description
+      type: text
+    - name: image
+      label: Concert image
+      type: image
+    - name: link
+      label: Ticket / information URL
+      type: string
+  - name: upcoming_label
+    label: Upcoming tab
+    type: string
+  - name: past_label
+    label: Past tab
+    type: string
+  - name: empty
+    label: Empty message
+    type: string
+  - name: image_fallback
+    label: Image placeholder
+    type: string
+  - name: archive_label
+    label: Archive badge
+    type: string
+  - name: upcoming_chip
+    label: Upcoming badge
+    type: string
+  - name: past_status
+    label: Past status
+    type: string
+  - name: tickets_button
+    label: Ticket button
+    type: string
+  - name: no_link_button
+    label: No ticket link label
+    type: string
+  - name: untitled
+    label: Untitled fallback
+    type: string
+- name: journey
+  label: Journey & philosophy
+  type: file
+  path: data/journey.json
+  fields:
+  - name: show_timeline
+    label: Show timeline
+    type: boolean
+  - name: title
+    label: Timeline heading
+    type: string
+  - name: milestones
+    label: Timeline milestones
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: philosophy_title
+    label: Philosophy heading
+    type: string
+  - name: quote
+    label: Quote
+    type: text
+  - name: philosophy
+    label: Philosophy text
+    type: text
+  - name: concerts_button
+    label: Concert button
+    type: string
+- name: gallery
+  label: Media gallery
+  type: file
+  path: data/gallery.json
+  fields:
+  - name: title
+    label: Heading
+    type: string
+  - name: intro
+    label: Introduction
+    type: text
+  - name: photos
+    label: Photos
+    type: image
+    options:
+      multiple: true
+      unique: true
+  - name: videos
+    label: YouTube links
+    type: string
+    list: true
+    description: One full YouTube or youtu.be URL per video.
+  - name: all_label
+    label: All tab
+    type: string
+  - name: photos_label
+    label: Photos tab
+    type: string
+  - name: videos_label
+    label: Videos tab
+    type: string
+  - name: empty
+    label: Empty message
+    type: string
+- name: footer
+  label: Footer & contact
+  type: file
+  path: data/footer.json
+  fields:
+  - name: social_title
+    label: Social heading
+    type: string
+  - name: email
+    label: Contact email
+    type: string
+  - name: instagram
+    label: Instagram URL
+    type: string
+  - name: youtube
+    label: YouTube URL
+    type: string
+  - name: explore_title
+    label: Explore heading
+    type: string
+  - name: performances_link
+    label: Performances link label
+    type: string
+  - name: gallery_link
+    label: Gallery link label
+    type: string
+  - name: about_link
+    label: About link label
+    type: string
+  - name: contact_title
+    label: Contact heading
+    type: string
+  - name: email_label
+    label: Email label
+    type: string
+  - name: copyright
+    label: Copyright text
+    type: string
+  - name: privacy_label
+    label: Privacy label
+    type: string
+  - name: privacy_url
+    label: Privacy policy URL (optional)
+    type: string
+  - name: terms_label
+    label: Terms label
+    type: string
+  - name: terms_url
+    label: Terms of service URL (optional)
+    type: string
