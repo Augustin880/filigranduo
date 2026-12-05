@@ -1,9 +1,20 @@
 {
   "title": "Performances",
   "intro": "Upcoming concerts and recent appearances, kept simple and easy to browse.",
+  "performances": [
+    {
+      "title": "title",
+      "date": "2026-12-09",
+      "location": "address",
+      "city": "city",
+      "country": "contry",
+      "program": "bethooven",
+      "description": "hey",
+      "image": "/img/capture-d-ecran-2026-01-20-170045.png"
+    }
+  ],
   "upcoming_label": "Upcoming",
   "past_label": "Past",
-  "performances": [],
   "empty": "No performances to display in this section yet.",
   "image_fallback": "Live performance",
   "archive_label": "Archive",
