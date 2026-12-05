@@ -1,10 +1,11 @@
 {
   "title": "Media Gallery",
   "intro": "A curated collection of our performances and moments.",
+  "videos": [
+    "https://youtu.be/Tk4MzVlJoN4"
+  ],
   "all_label": "All",
   "photos_label": "Photos",
   "videos_label": "Videos",
-  "photos": [],
-  "videos": [],
   "empty": "No media to display."
 }
