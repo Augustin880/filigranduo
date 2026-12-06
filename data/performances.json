@@ -1,19 +1,7 @@
 {
   "title": "Performances",
   "intro": "Upcoming concerts and recent appearances, kept simple and easy to browse.",
-  "performances": [
-    {
-      "title": "title",
-      "date": "2026-12-09",
-      "location": "address",
-      "city": "city",
-      "country": "contry",
-      "program": "bethooven-\n- heyheyheyheyheyheyheyheyhey\n-heyheyheyheyheyheyheyheyhey\n\n-heyheyheyheyheyheyheyheyhey\n-heyheyheyheyheyheyheyheyhey",
-      "description": "heyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyheyhey",
-      "image": "/img/capture-d-ecran-2026-01-20-170045.png",
-      "link": "https://joshuabell.com/"
-    }
-  ],
+  "performances": [],
   "upcoming_label": "Upcoming",
   "past_label": "Past",
   "empty": "No performances to display in this section yet.",

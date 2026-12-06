@@ -128,11 +128,15 @@
         const dateLabel=p.parsed ? p.parsed.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) : (text(p.date_text) || text(p.date));
         const dateTime=[dateLabel,text(p.time)].filter(Boolean).join(' · ');
         const description=readFirst(p,['description','subtitle','excerpt']);
-        el.innerHTML=`<div class="event-media-1">${src?`<img src="${escape(src)}" alt="${escape(title)}" loading="lazy">`:`<div class="event-media-fallback">${escape(data.image_fallback)}</div>`}</div>
-          <div class="event-content-1"><div><div class="event-topline"><span class="event-chip">${escape(isPast?data.archive_label:data.upcoming_chip)}</span></div>
-          <h3 class="event-title-1">${escape(title)}</h3><div class="event-meta-1 mt-4">${meta('calendar_month',dateTime)}${meta('location_on',[...new Set(location)].join(', '))}${meta('music_note',text(p.program))}</div>
-          ${description?`<p class="event-description">${escape(description)}</p>`:''}</div><div class="event-actions">${isPast?`<span class="event-status">${escape(data.past_status)}</span>`:link?`<a href="${escape(link)}" target="_blank" rel="noopener noreferrer" class="btn-ticket-1">${escape(data.tickets_button)}</a>`:`<span class="btn-ticket-1 btn-disabled">${escape(data.no_link_button)}</span>`}</div></div>`;
+        if (src) el.classList.add('has-image');
+        const day = p.parsed ? String(p.parsed.getDate()).padStart(2,'0') : '';
+        const month = p.parsed ? p.parsed.toLocaleDateString('en-GB',{month:'short'}) : '';
+        const year = p.parsed ? String(p.parsed.getFullYear()) : '';
+        const dateBlock = p.parsed ? `<time class="event-date" datetime="${escape(p.date && /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : `${year}-${String(p.parsed.getMonth()+1).padStart(2,'0')}-${day}`)}" aria-label="${escape(dateLabel)}"><span class="event-day" aria-hidden="true">${day}</span><span class="event-month" aria-hidden="true">${escape(month)}</span><span class="event-year" aria-hidden="true">${year}</span></time>` : `<div class="event-date"><span class="event-date-fallback">${escape(dateLabel)}</span></div>`;
+        el.innerHTML=`${dateBlock}<div class="event-content-1"><h3 class="event-title-1">${escape(title)}</h3><div class="event-meta-1">${meta('calendar_month',dateTime)}${meta('location_on',[...new Set(location)].join(', '))}${meta('music_note',text(p.program))}</div>
+          ${description?`<p class="event-description">${escape(description)}</p>`:''}<div class="event-actions">${isPast?`<span class="event-status">${escape(data.past_status)}</span>`:link?`<a href="${escape(link)}" target="_blank" rel="noopener noreferrer" class="btn-ticket-1">${escape(data.tickets_button)} <span class="ticket-arrow" aria-hidden="true">↗</span></a>`:`<span class="event-status">${escape(data.no_link_button)}</span>`}</div></div>${src?`<a class="event-media-1" href="${escape(src)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(title)} — full-size poster (opens in a new tab)"><img src="${escape(src)}" alt="${escape(title)}" loading="lazy"></a>`:''}`;
         container.append(el);
+        revealElement(el);
       }
     }
     $$('input[name="event_toggle"]').forEach(r=>r.addEventListener('change',()=>render(r.value==='past')));
@@ -169,6 +173,83 @@
     document.addEventListener('keydown',e=>{if(index<0)return; if(e.key==='Escape')hide(); if(e.key==='ArrowLeft')open(index-1); if(e.key==='ArrowRight')open(index+1); if(e.key==='Tab'){const controls=[close,prev,next].filter(el=>!el.hidden); const current=controls.indexOf(document.activeElement); e.preventDefault(); controls[(current+(e.shiftKey?-1:1)+controls.length)%controls.length].focus();}});
     render($('input[name="media-filter"]:checked')?.value||'All');
   }
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('reveal-in');
+      revealObserver.unobserve(entry.target);
+    }
+  }, {threshold: 0.12}) : null;
+  function revealElement(el) {
+    if (!motion.matches && el && revealObserver) revealObserver.observe(el);
+  }
+  function initMotion() {
+    $$('#about [data-text="about.intro"], #musicians-list > div, #performances h2, #journey h2, #journey-list > div, #gallery h2').forEach(revealElement);
+    const middle = $('.filigran-middle');
+    const sides = $$('.side-art', middle);
+    const ns = 'http://www.w3.org/2000/svg';
+    let art = [], pending = false, previousCount = '';
+    // Several variations of fine, string-like curves. Repeat as the CMS content grows.
+    function ornament(kind, colour, top) {
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 280 780');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', colour);
+      svg.setAttribute('focusable', 'false');
+      svg.style.top = `${top}px`;
+      svg.dataset.top = top;
+      const n = kind === 2 ? 9 : 7;
+      for (let i=0; i<n; i++) {
+        const x = (i - (n-1)/2)*13;
+        let d;
+        if (kind === 0) d = `M ${x-10} -30 C ${x+255} 105, ${x-85} 270, ${x+106} 405 S ${x+252} 650, ${x-12} 810`;
+        else if (kind === 1) d = `M ${x-110} -10 C ${x+220} 65, ${x+230} 255, ${x+35} 365 S ${x-140} 620, ${x+40} 810`;
+        else if (kind === 2) d = `M ${x-90} 12 C ${x+85} 40, ${x+280} 205, ${x+86} 350 S ${x-72} 590, ${x+170} 790`;
+        else d = `M ${x+20} -10 C ${x-130} 140, ${x+250} 250, ${x+92} 410 S ${x-140} 690, ${x+60} 810`;
+        const path = document.createElementNS(ns,'path');
+        path.setAttribute('d', d);
+        svg.append(path);
+      }
+      return svg;
+    }
+    function rebuildArt() {
+      if (window.innerWidth <= 950) return;
+      const height = middle.offsetHeight;
+      const step = Math.max(260, Math.min(780, sides[0].clientWidth * 2.45));
+      const signature = `${Math.ceil(height/step)}:${Math.round(step)}`;
+      if (signature === previousCount) return;
+      previousCount = signature;
+      const colours = ['#a78abd','#c8aa82','#8e7b9f','#ba9e8d'];
+      sides.forEach((side, sideIndex) => {
+        const fragment = document.createDocumentFragment();
+        for (let i=0, top=sideIndex ? step*.48 : 35; top<height+step*.25; i++, top+=step) {
+          const kind = (i+sideIndex*2)%4;
+          fragment.append(ornament(kind,colours[(i+sideIndex)%colours.length],Math.round(top)));
+        }
+        side.replaceChildren(fragment);
+      });
+      art = $$('.side-art svg',middle);
+    }
+    function update() {
+      pending = false;
+      if (window.innerWidth <= 950) return;
+      rebuildArt();
+      if (motion.matches) { art.forEach(el=>el.style.removeProperty('--side-shift')); return; }
+      const middleTop = middle.getBoundingClientRect().top;
+      const viewportCenter = window.innerHeight/2;
+      art.forEach((el,i) => {
+        const position = middleTop + Number(el.dataset.top);
+        const shift = Math.max(-65,Math.min(65,(viewportCenter-position)*.075));
+        el.style.setProperty('--side-shift', `${i%2 ? -shift : shift}px`);
+      });
+    }
+    function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule, {passive:true});
+    motion.addEventListener?.('change', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(middle);
+    schedule();
+  }
   async function start() {
     initNavigation();
     const sections=['general','about','performances','journey','gallery','footer'];
@@ -179,6 +260,7 @@
     if(data.journey)renderJourney(data.journey);
     if(data.performances)initPerformances(data.performances);
     if(data.gallery)initGallery(data.gallery);
+    initMotion();
   }
   start().catch(err=>{console.error(err); $('#site-error').hidden=false;});
 })();
