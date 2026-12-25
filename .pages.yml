@@ -100,10 +100,12 @@ content:
       type: string
       required: true
     - name: date
-      label: Date
-      type: date
-      options:
-        format: yyyy-MM-dd
+      label: Concert date (YYYY-MM-DD)
+      type: string
+      description: 'Enter the year, month and day, for example 2026-11-28. If the exact date is unknown, leave this field empty and use Date text below.'
+      pattern:
+        regex: '^([0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]))?$'
+        message: 'Enter a date as YYYY-MM-DD, for example 2026-11-28, or leave empty if unknown.'
       default: ''
     - name: date_text
       label: Date text (only if exact date is unknown)
