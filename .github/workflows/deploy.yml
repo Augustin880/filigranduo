@@ -47,7 +47,7 @@ jobs:
           url = f"ftp://{host}:21/"
 
           curl = [
-              "curl", "--ssl-reqd",
+              "curl",
               "--silent", "--show-error",
               "--connect-timeout", "20",
               "--max-time", "180",
